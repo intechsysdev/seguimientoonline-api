@@ -1,0 +1,43 @@
+# Compilacion
+bin/
+obj/
+out/
+publish/
+artifacts/
+
+# Visual Studio
+.vs/
+*.user
+*.suo
+*.rsuser
+.vscode/
+
+# Enlaces de TFS
+*.vssscc
+*.vspscc
+$tf/
+.tf/
+
+# Configuracion con secretos: usar appsettings.example.json como plantilla
+appsettings.json
+appsettings.*.json
+!appsettings.example.json
+!appsettings.Development.json
+.env
+.env.*
+*.pfx
+*.p12
+*.pem
+*.key
+
+# Perfiles de publicacion (servidores y rutas propias de cada equipo)
+*.pubxml
+*.publishsettings
+
+# Pruebas y registros
+TestResults/
+*.log
+
+# PDF que genera la API (datos y firma de personas); la carpeta debe existir
+SeguimientoOnline.API/pdfs/*
+!SeguimientoOnline.API/pdfs/.gitkeep
