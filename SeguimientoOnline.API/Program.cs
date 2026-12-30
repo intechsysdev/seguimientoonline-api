@@ -1,6 +1,6 @@
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
-using Microsoft.OpenApi.Models;
+using SeguimientoOnline.API.Documentacion;
 using SeguimientoOnline.DataBase;
 using SeguimientoOnline.Service.Command;
 
@@ -13,12 +13,8 @@ builder.Services.AddDbContext<ApplicationDbContext>(
                 configuration.GetConnectionString("DefaultConnection")
             ));
 builder.Services.AddControllers();
-// Learn more about configuring Swagger/OpenAPI at https://aka.ms/aspnetcore/swashbuckle
-builder.Services.AddEndpointsApiExplorer();
-builder.Services.AddSwaggerGen(c =>
-{
-    c.SwaggerDoc("v1", new OpenApiInfo { Title = "SeguimientoOnline.API", Version = "v1" });
-});
+// Documentacion: pagina en /docs y contrato en /swagger/v1/swagger.json. Ver Documentacion/README.md
+builder.Services.AddDocumentacion();
 
 // CORS: origenes permitidos en appsettings.json -> "Cors:AllowedOrigins"
 // (Seguimiento en Azure Static Web Apps, desarrollo local, etc.)
@@ -34,8 +30,7 @@ builder.Services.AddCors(options =>
 var app = builder.Build();
 
 
-app.UseSwagger();
-app.UseSwaggerUI();
+app.UseDocumentacion();
 
 
 app.UseHttpsRedirection();
@@ -47,5 +42,6 @@ app.UseCors("Front");
 app.UseAuthorization();
 
 app.MapControllers();
+app.MapDocumentacion();
 
 app.Run();
